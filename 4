@@ -1,0 +1,33 @@
+class Movie:
+
+    def __init__(self, title, director, year, genre, rating, duration):
+        self.title = title
+        self.director = director
+        self.year = year
+        self.genre = genre
+        self.rating = rating
+        self.duration = duration
+
+    def is_classic(self):
+        return self.year < 2000
+
+    def describe(self):
+        return (f'Название: {self.title} | Режиссёр: {self.director} | '
+                f'Год: {self.year} | Жанр: {self.genre} | '
+                f'Рейтинг: {self.rating} | Длительность: {self.duration} мин')
+
+    def duration_hours(self):
+        hours = self.duration // 60
+        minutes = self.duration % 60
+        return f'{hours} ч {minutes} мин'
+
+
+movie1 = Movie('Титаник', 'Джеймс Кэмерон', 1997, 'драма', 9.0, 194)
+movie2 = Movie('Один дома', 'Крис Коламбус', 1990, 'комедия', 8.2, 103)
+movie3 = Movie('Мстители', 'Джосс Уидон', 2012, 'боевик', 8.0, 143)
+
+for movie in [movie1, movie2, movie3]:
+    print(movie.describe())
+    print('Классика:', movie.is_classic())
+    print('Длительность:', movie.duration_hours())
+    print()

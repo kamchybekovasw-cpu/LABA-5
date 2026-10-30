@@ -1,0 +1,34 @@
+class Planet:
+    body_type = 'Небесное тело'
+
+    def __init__(self, name, diameter_km, mass_earth, moons, has_atmosphere):
+        self.name = name
+        self.diameter_km = diameter_km
+        self.mass_earth = mass_earth
+        self.moons = moons
+        self.has_atmosphere = has_atmosphere
+
+    def describe(self):
+        return (f'Планета: {self.name} | Диаметр: {self.diameter_km} км | '
+                f'Масса относительно Земли: {self.mass_earth} | '
+                f'Спутников: {self.moons} | Атмосфера: {self.has_atmosphere}')
+
+    def gravity(self, earth_g=9.8):
+        return round(earth_g * self.mass_earth, 2)
+
+    def is_giant(self):
+        return self.diameter_km > 50000
+
+
+planet1 = Planet('Земля', 12742, 1, 1, True)
+planet2 = Planet('Марс', 6779, 0.107, 2, True)
+planet3 = Planet('Юпитер', 139820, 317.8, 95, True)
+
+print('Тип:', Planet.body_type)
+print()
+
+for planet in [planet1, planet2, planet3]:
+    print(planet.describe())
+    print('Гравитация:', planet.gravity(), 'м/с²')
+    print('Планета-гигант:', planet.is_giant())
+    print()

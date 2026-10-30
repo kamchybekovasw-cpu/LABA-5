@@ -1,0 +1,31 @@
+class Recipe:
+
+    def __init__(self, dish_name, cuisine, cook_time, difficulty, servings):
+        self.dish_name = dish_name
+        self.cuisine = cuisine
+        self.cook_time = cook_time
+        self.difficulty = difficulty
+        self.servings = servings
+
+    def is_quick(self, limit):
+        return self.cook_time < limit
+
+    def describe(self):
+        return (f'Блюдо: {self.dish_name} | Кухня: {self.cuisine} | '
+                f'Время: {self.cook_time} мин | Сложность: {self.difficulty} | '
+                f'Порций: {self.servings}')
+
+    def per_person_time(self):
+        return round(self.cook_time / self.servings, 2)
+
+
+recipe1 = Recipe('Паста карбонара', 'итальянская', 25, 'средний', 2)
+recipe2 = Recipe('Суши', 'японская', 50, 'сложный', 4)
+recipe3 = Recipe('Бешбармак', 'кыргызская', 120, 'сложный', 6)
+recipe4 = Recipe('Такос', 'мексиканская', 30, 'лёгкий', 3)
+
+for recipe in [recipe1, recipe2, recipe3, recipe4]:
+    print(recipe.describe())
+    print('Быстрое блюдо:', recipe.is_quick(40))
+    print('Время на одну порцию:', recipe.per_person_time(), 'мин')
+    print()

@@ -69,3 +69,4 @@ for m in mountains:
     print(f'   Высокогорье (>5000 м): {m.is_highaltitude()}')
 
 print('\nВысокогорные:', [m.name for m in mountains if m.is_highaltitude()])
+  
